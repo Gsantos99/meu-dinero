@@ -20,6 +20,7 @@ const upload = multer({
 
 // POST /api/upload-invoice
 router.post('/', upload.single('invoice'), async (req, res) => {
+	console.log('[upload-invoice]', req.file);
   try {
     if (!req.file) {
       return res.status(400).json({ error: 'Nenhum arquivo enviado.' });
@@ -34,10 +35,20 @@ router.post('/', upload.single('invoice'), async (req, res) => {
       });
     }
 
-    // Salva todas as transações no banco em batch
+    // Garante que existe pelo menos um usuário no banco (MVP/Simples)
+    let user = await prisma.user.findFirst();
+    if (!user) {
+      user = await prisma.user.create({
+        data: { name: 'Usuário Padrão', email: 'admin@meudinero.com' }
+      });
+    }
+
+    // Salva todas as transações no banco em batch vinculadas ao usuário
     const created = await prisma.$transaction(
       transactions.map((tx) =>
-        prisma.transaction.create({ data: tx })
+        prisma.transaction.create({ 
+          data: { ...tx, userId: user.id } 
+        })
       )
     );
 

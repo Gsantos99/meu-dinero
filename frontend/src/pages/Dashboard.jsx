@@ -49,8 +49,10 @@ export default function Dashboard() {
 
   useEffect(() => {
     const now = new Date();
+	console.log("mes -->", now.getMonth());
+	console.log("ano --> ", now.getFullYear());
     api
-      .get(`/dashboard/summary?month=${now.getMonth() + 1}&year=${now.getFullYear()}`)
+      .get(`/dashboard/summary?month=${now.getMonth()}&year=${now.getFullYear()}`)
       .then((res) => setSummary(res.data))
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -180,7 +182,7 @@ export default function Dashboard() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
             </div>
-            <h3 className="text-gray-900 font-bold mb-2">Minha Saldo</h3>
+            <h3 className="text-gray-900 font-bold mb-2">Meu saldo</h3>
             <p className="text-2xl font-extrabold text-gray-900 mb-1">R$ 87.376,00</p>
             <p className="text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded-lg">58.42% ↗</p>
             

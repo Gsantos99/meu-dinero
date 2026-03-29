@@ -8,7 +8,7 @@ const recurringRoutes = require('./routes/recurringExpenses');
 const dashboardRoutes = require('./routes/dashboard');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 7070;
 
 // Middlewares
 app.use(cors({ origin: 'http://localhost:5173' }));

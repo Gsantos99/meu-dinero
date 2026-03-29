@@ -25,6 +25,7 @@ model Transaction {
   date        DateTime
   isRecurring Boolean  @default(false)
   category    String?
+  cardInfo    String?   // Novo campo para filtrar por cartão
   userId      Int?
   user        User?    @relation(fields: [userId], references: [id])
   createdAt   DateTime @default(now())
